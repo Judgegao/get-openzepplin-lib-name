@@ -2,12 +2,21 @@ import os
 from pathlib import Path
 import sys
 import argparse
+import json
 
 
 
 from sgp.sgp_parser import parse
 from sgp.sgp_visitor import SGPVisitorOptions
 from format_name_to_set import extract_contract_names, write_set_to_file
+
+def load_config():
+    config_path = Path("config.json")
+    if not config_path.exists():
+        return {"excluded_dirs": ["token", "governance", "vendor"]}
+    with open(config_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
 
 def get_contract_names():
     # 基础路径
@@ -23,7 +32,8 @@ def get_contract_names():
     print("-" * 50)
     
     # 要排除的文件夹名称
-    excluded_dirs = ["token", "governance", "vendor"]
+    config = load_config()
+    excluded_dirs = config.get("excluded_dirs", [])
     
     # 遍历所有文件夹
     for root, dirs, files in os.walk(base_path):
@@ -113,3 +123,7 @@ if __name__ == "__main__":
     write_set_to_file(contract_names_set)
     print(f"提取完成，共有 {len(contract_names_set)} 个不同的合约名")
     print("结果已保存到 contract_names_set.txt")
+    # 删除克隆的仓库
+    print("删除克隆的仓库")
+    os.system("rm -rf openzeppelin-contracts")
+    print("删除完成")

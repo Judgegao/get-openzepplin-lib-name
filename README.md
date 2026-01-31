@@ -22,6 +22,16 @@ python main.py
 python main.py --version v5.0.0
 ```
 
+## 配置
+
+编辑 `config.json` 的 `excluded_dirs` 来排除不需要解析的目录：
+
+```json
+{
+  "excluded_dirs": ["token", "governance", "vendor"]
+}
+```
+
 ## 输出
 
 - `contract_names.txt`：每个合约文件对应的合约名
